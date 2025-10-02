@@ -23,7 +23,6 @@
     color: var(--text);
   }
 
-  /* Canvas phủ toàn màn hình */
   #scene {
     position: fixed;
     inset: 0;
@@ -32,19 +31,18 @@
     display: block;
   }
 
-  /* Lớp nội dung lời chúc */
   .hud {
     position: fixed;
     inset: 0;
     display: grid;
     place-items: center;
-    pointer-events: none; /* để chuột đi vào canvas */
+    pointer-events: none;
     padding: 24px;
     text-align: center;
   }
 
   .card {
-    pointer-events: auto; /* cho phép bấm nút, chọn ảnh */
+    pointer-events: auto;
     background: rgba(10, 5, 25, 0.35);
     backdrop-filter: blur(6px) saturate(120%);
     border: 1px solid rgba(255,255,255,0.08);
@@ -103,7 +101,6 @@
     font-size: 12px;
   }
 
-  /* Nhẹ nhàng rung ánh sáng viền */
   .glow {
     position: absolute;
     inset: -20vmax;
@@ -120,7 +117,6 @@
     to   { transform: translateY(2%) }
   }
 
-  /* Dòng chữ dưới cùng */
   .footer {
     position: fixed;
     bottom: 8px; left: 0; right: 0;
@@ -131,22 +127,21 @@
   }
   
   .wish {
-  position: absolute;
-  font-size: 22px;
-  font-weight: bold;
-  color: #ffb6f9;
-  text-shadow: 0 0 6px rgba(255,255,255,0.8), 0 0 14px rgba(255,0,180,0.6);
-  pointer-events: none;
-  animation: fadeUp 3s forwards;
-  white-space: nowrap;
-}
-@keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(0) scale(0.8); }
-  10% { opacity: 1; transform: translateY(-10px) scale(1); }
-  80% { opacity: 1; transform: translateY(-30px) scale(1); }
-  100% { opacity: 0; transform: translateY(-50px) scale(1.1); }
-}
-
+    position: absolute;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffb6f9;
+    text-shadow: 0 0 6px rgba(255,255,255,0.8), 0 0 14px rgba(255,0,180,0.6);
+    pointer-events: none;
+    animation: fadeUp 3s forwards;
+    white-space: nowrap;
+  }
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(0) scale(0.8); }
+    10% { opacity: 1; transform: translateY(-10px) scale(1); }
+    80% { opacity: 1; transform: translateY(-30px) scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(1.1); }
+  }
 </style>
 </head>
 <body>
@@ -156,15 +151,13 @@
   <div class="card">
     <h1>Chúc mừng sinh nhật em bé của anhhhh  ❤️</h1>
     <p class="tagline">Võ Văn Đạo 03-10-2006.</p>
-
     <div class="controls">
       <label class="file">
         <input id="fileInput" type="file" accept="image/*" style="display:none">
         Chạm vào màn hình 1 Cái điiii. Xong chạm 2 cáiiii
       </label>
     </div>
-	<audio id="bg-music" src="anhem/music.mp3" loop></audio>
-
+    <audio id="bg-music" src="anhem/music.mp3" loop></audio>
   </div>
 </div>
 
@@ -187,31 +180,11 @@
   resize();
   addEventListener('resize', resize);
 
-  // =========================
-  //  Bộ ảnh trong folder anhem
-  //  Bạn chỉnh sửa danh sách này cho đúng với file thật
-  // =========================
   const loverImages = [
-    "anhem/1.jpg",
-    "anhem/2.jpg",
-    "anhem/3.jpg",
-    "anhem/4.jpg",
-    "anhem/5.jpg",
-    "anhem/6.jpg",
-    "anhem/7.jpg",
-    "anhem/8.jpg",
-    "anhem/9.jpg",
-    "anhem/10.jpg",
-    "anhem/11.jpg",
-    "anhem/12.jpg",
-    "anhem/13.jpg",
-    "anhem/14.jpg",
-    "anhem/15.jpg",
-    "anhem/16.jpg",
-    "anhem/17.jpg",
-    "anhem/18.jpg",
-    "anhem/19.jpg",
-    "anhem/20.jpg",
+    "anhem/1.jpg","anhem/2.jpg","anhem/3.jpg","anhem/4.jpg","anhem/5.jpg",
+    "anhem/6.jpg","anhem/7.jpg","anhem/8.jpg","anhem/9.jpg","anhem/10.jpg",
+    "anhem/11.jpg","anhem/12.jpg","anhem/13.jpg","anhem/14.jpg","anhem/15.jpg",
+    "anhem/16.jpg","anhem/17.jpg","anhem/18.jpg","anhem/19.jpg","anhem/20.jpg",
     "anhem/21.jpg"
   ];
   function getRandomImage() {
@@ -221,7 +194,6 @@
     return img;
   }
 
-  // Starfield
   const stars = [];
   const STAR_COUNT = 220;
   for (let i = 0; i < STAR_COUNT; i++) {
@@ -246,7 +218,6 @@
     ctx.restore();
   }
 
-  // Heart path
   function heartPath(ctx, x, y, size) {
     const s = size;
     ctx.beginPath();
@@ -256,16 +227,8 @@
     ctx.bezierCurveTo(x, y + s * 1.35, x + s, y + s * 1.2, x + s, y + s * 0.6);
     ctx.bezierCurveTo(x + s, y, x, y, x, y + s * 0.35);
   }
-  function galaxyFill(ctx, x, y, r, hueBase) {
-  const g = ctx.createRadialGradient(x, y, r * 0.1, x, y, r * 1.2);
-  g.addColorStop(0.00, `hsla(${(hueBase)%360}, 90%, 72%, 1)`);
-  g.addColorStop(0.40, `hsla(${(hueBase+60)%360}, 92%, 66%, 0.95)`);
-  g.addColorStop(0.75, `hsla(${(hueBase+140)%360}, 88%, 60%, 0.85)`);
-  g.addColorStop(1.00, `hsla(${(hueBase+260)%360}, 88%, 50%, 0)`);
-  return g;
-}
 
-const wishes = [
+  const wishes = [
     "Chúc em luôn luôn vui vẻ",
     "Chúc em luôn là embe của anh",
     "Chúc em Học giỏi",
@@ -279,85 +242,71 @@ const wishes = [
     wish.className = "wish";
     wish.textContent = wishes[Math.floor(Math.random() * wishes.length)];
     document.body.appendChild(wish);
-    // định vị
     wish.style.left = (x - 50) + "px";
     wish.style.top = (y - 30) + "px";
-    // sau 3s xóa đi
     setTimeout(() => wish.remove(), 3000);
   }
 
-  // double click trên desktop
-  canvas.addEventListener("dblclick", e => {
+  // Hearts nhỏ
+  const hearts = [];
+  const MAX_HEARTS = 250;
+  function spawnHeart(x, y, opts={}) {
+    if (hearts.length > MAX_HEARTS) hearts.shift();
+    const size = opts.size ?? (6 + Math.random() * 14);
+    hearts.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: - (0.3 + Math.random() * 0.8),
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.02,
+      life: 0,
+      maxLife: 2000 + Math.random() * 1500,
+      size,
+      hue: Math.random() * 360,
+      lightness: 65 + Math.random() * 20
+    });
+  }
+  setInterval(() => {
+    for (let i = 0; i < 2; i++) {
+      spawnHeart(Math.random()*W, Math.random()*H);
+    }
+  }, 120);
+
+  // Hearts to
+  const bigHearts = [];
+  function spawnBigHeart(x, y) {
+    const base = Math.min(W,H);
+    const size = base * (0.15 + Math.random() * 0.12);
+    bigHearts.push({
+      x,y,size,
+      scale:0.2,
+      vscale:0.012+Math.random()*0.01,
+      vy:-(0.15+Math.random()*0.25),
+      vx:(Math.random()-0.5)*0.3,
+      hue: Math.random() * 360,
+      life:0,
+      maxLife:5000+Math.random()*3000,
+      img:getRandomImage()
+    });
+  }
+
+  canvas.addEventListener('click', e => {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    spawnBigHeart(x, y);
     showWish(e.clientX, e.clientY);
   });
 
-  // double tap trên mobile (phát hiện 2 lần touchstart nhanh)
-  let lastTap = 0;
-  canvas.addEventListener("touchstart", e => {
-    const currentTime = new Date().getTime();
-    const tapLength = currentTime - lastTap;
-    if (tapLength < 400 && tapLength > 0) {
-      const t = e.touches[0];
-      showWish(t.clientX, t.clientY);
-    }
-    lastTap = currentTime;
-  });
-  // Hearts nhỏ (mưa liên tục)
-  const hearts = [];
-  const MAX_HEARTS = 650;
-  function spawnHeart(x, y, opts={}) {
-  if (hearts.length > MAX_HEARTS) hearts.shift();
-  const size = opts.size ?? (8 + Math.random() * 24);
-  hearts.push({
-    x, y,
-    vx: (Math.random() - 0.5) * 0.7,
-    vy: - (0.4 + Math.random() * 1.1),
-    rot: Math.random() * Math.PI,
-    vr: (Math.random() - 0.5) * 0.03,
-    life: 0,
-    maxLife: 2200 + Math.random() * 1800,
-    size,
-    hue: Math.random() * 360   // mỗi trái tim random hue riêng
-  });
-}
-  // Mưa liên tục
-  setInterval(() => {
-    for (let i = 0; i < 5; i++) {
-      spawnHeart(Math.random()*W, Math.random()*H);
-    }
-  }, 80);
-
-  // Hearts to (ảnh trong trái tim)
-  const bigHearts = [];
-  function spawnBigHeart(x, y) {
-  const base = Math.min(W,H);
-  const size = base*(0.08+Math.random()*0.1);
-  bigHearts.push({
-    x,y,size,
-    scale:0.2,
-    vscale:0.012+Math.random()*0.01,
-    vy:-(0.15+Math.random()*0.25),
-    vx:(Math.random()-0.5)*0.3,
-    hue: Math.random() * 360,  // mỗi trái tim lớn có hue riêng
-    life:0,
-    maxLife:4500+Math.random()*2500,
-    img:getRandomImage()
-  });
-}
-  canvas.addEventListener('click', e => {
-    const rect = canvas.getBoundingClientRect();
-    spawnBigHeart(e.clientX - rect.left, e.clientY - rect.top);
-  });
   canvas.addEventListener('touchstart', e => {
     const rect = canvas.getBoundingClientRect();
     const t = e.touches[0];
-    spawnBigHeart(t.clientX - rect.left, t.clientY - rect.top);
+    const x = t.clientX - rect.left;
+    const y = t.clientY - rect.top;
+    spawnBigHeart(x, y);
+    showWish(t.clientX, t.clientY);
   });
 
-  // Vòng lặp
   let lastTime = performance.now();
   function tick(now) {
     const dt = now - lastTime; lastTime = now;
@@ -377,7 +326,7 @@ const wishes = [
       ctx.translate(h.x,h.y);
       ctx.rotate(h.rot);
       heartPath(ctx,0,0,h.size);
-      ctx.fillStyle = galaxyFill(ctx, 0, 0, h.size*1.3, (h.hue + now*0.04) % 360);
+      ctx.fillStyle = `hsl(${h.hue}, 90%, ${h.lightness}%)`;
       ctx.globalAlpha=Math.max(0,alpha);
       ctx.fill();
       ctx.restore();
@@ -400,7 +349,7 @@ const wishes = [
         const s=Math.max(box/iw, box/ih);
         ctx.drawImage(b.img, -iw*s/2, -ih*s/2 - r*0.1, iw*s, ih*s);
       } else {
-        ctx.fillStyle = galaxyFill(ctx,0,0,r*1.2,(b.hue+now*0.05)%360);
+        ctx.fillStyle = `hsl(${b.hue}, 80%, 60%)`;
         ctx.fill();
       }
       ctx.restore();
@@ -410,22 +359,19 @@ const wishes = [
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-   // ====== Nhạc nền tự phát sau lần click/chạm đầu ======
+
+  // Nhạc nền
   const music = document.getElementById("bg-music");
   let musicStarted = false;
-
   function startMusic() {
     if (!musicStarted) {
       music.play().catch(err => console.log("Không phát được nhạc:", err));
       musicStarted = true;
     }
   }
-
-  // Phát nhạc khi người dùng click hoặc chạm lần đầu
   window.addEventListener("click", startMusic, { once: true });
   window.addEventListener("touchstart", startMusic, { once: true });
 })();
 </script>
-
 </body>
 </html>
